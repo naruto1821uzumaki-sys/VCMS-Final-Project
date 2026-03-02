@@ -787,14 +787,11 @@ router.post('/summarize', protect, async (req, res) => {
     const openai = getOpenAI();
     if (!openai) {
       // For prescriptions, use the prescription-specific fallback with language support
-
-.substring(0, 200));
       const fallback = type === 'prescription'
         ? ruleBasedPrescriptionSummary(content, language)
         : ruleBasedAnalysis(content, language);
       // Ensure aiPowered flag and language are set
       const response = { ...fallback, aiPowered: false, language: language };
-);
       return res.json(response);
     }
 

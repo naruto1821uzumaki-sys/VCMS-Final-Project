@@ -330,8 +330,6 @@ router.post(
   "/csp-report",
   express.json({ type: "application/csp-report" }),
   (req, res) => {
-);
-
     // Could log to external service for monitoring
     // Example: Send to Sentry, DataDog, etc.
 
